@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light">
+    <title>De todo un chin - Trivia Multijugador</title>
+    <meta name="description" content="App de trivia multijugador en tiempo real con salas compartidas, contador de jugadores en sala, temporizador sincronizado de 60 segundos y clasificación Top 10." />
+    <meta property="og:title" content="De todo un chin - Trivia Multijugador" />
+    <meta property="og:description" content="App de trivia multijugador en tiempo real con salas compartidas, contador de jugadores en sala, temporizador sincronizado de 60 segundos y clasificación Top 10." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="/icon.png" />
+    <link rel="stylesheet" href="/tokens.css" />
+    <link rel="stylesheet" href="/app.css" />
+    <link rel="stylesheet" href="/mobile.css" />
+    <style>
+      html, body, #app { width: 100%; height: 100%; min-width: 0; min-height: 0; margin: 0; }
+      body { overflow: hidden; background: #111827; }
+      #boot-status {
+        position: fixed;
+        z-index: 20000;
+        inset: 0;
+        display: grid;
+        align-content: center;
+        justify-items: center;
+        gap: 12px;
+        padding: 24px;
+        color: #f4f7ff;
+        background: #111827;
+        font: 600 14px/1.45 system-ui, sans-serif;
+        text-align: center;
+      }
+      #boot-status[hidden] { display: none; }
+      #boot-status-retry {
+        min-height: 40px;
+        padding: 0 16px;
+        border: 0;
+        border-radius: 9px;
+        color: #18210f;
+        background: #a9f36b;
+        font: 800 12px system-ui, sans-serif;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="boot-status" role="status" aria-live="polite">
+      <span id="boot-status-message">Iniciando sala multijugador…</span>
+      <button id="boot-status-retry" type="button" hidden>REINTENTAR</button>
+    </div>
+    <div id="app"></div>
+    <script>
+      document.getElementById('boot-status-retry')?.addEventListener('click', () => window.location.reload());
+      window.setTimeout(() => {
+        const root = document.getElementById('app');
+        const status = document.getElementById('boot-status');
+        if (root?.firstElementChild || !status) return;
+        const message = document.getElementById('boot-status-message');
+        if (message) message.textContent = 'Conectando con la sala compartida…';
+      }, 4000);
+      window.setTimeout(() => {
+        const root = document.getElementById('app');
+        const status = document.getElementById('boot-status');
+        if (root?.firstElementChild || !status) return;
+        const message = document.getElementById('boot-status-message');
+        const retry = document.getElementById('boot-status-retry');
+        if (message) message.textContent = 'La app está tardando en iniciar. Puedes reintentar para reconectar con la sala.';
+        if (retry) retry.hidden = false;
+      }, 12000);
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

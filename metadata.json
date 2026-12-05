@@ -1,0 +1,6 @@
+{
+  "name": "De todo un chin - Trivia Multijugador",
+  "description": "App de trivia multijugador en tiempo real con salas compartidas, contador de jugadores en sala, temporizador sincronizado de 60 segundos y clasificación Top 10.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

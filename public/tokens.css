@@ -1,0 +1,53 @@
+/* Design tokens — extend or override these instead of writing magic numbers. */
+:root {
+  --color-bg:         #f4f6f8;
+  --color-text:       #1a1a1a;
+  --color-muted:      #6b7280;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 2rem;
+
+  --radius: 0.5rem;
+
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --type-1: 0.875rem;
+  --type-2: 1rem;
+  --type-3: 1.25rem;
+  --type-4: 2rem;
+
+  --color-trivia-bg: #0b1020;
+  --color-trivia-panel: #151d32;
+  --color-trivia-line: #293650;
+  --color-trivia-text: #f4f7ff;
+  --color-trivia-muted: #a6b2c8;
+  --color-trivia-accent: #a9f36b;
+  --color-trivia-accent-ink: #18210f;
+  --color-trivia-warn: #ffc857;
+  --color-trivia-danger: #ff7185;
+  --color-trivia-gold: #ffd166;
+  --color-trivia-silver: #d7e0eb;
+  --color-trivia-bronze: #cd8c62;
+
+  --color-billiards-felt: #176743;
+  --color-billiards-rail: #704a2d;
+  --color-radio-voice: #31d887;
+  --color-radio-voice-ink: #072116;
+
+  /* Contraste específico para la tienda y su administración. */
+  --color-shop-accent: #65b8ff;
+  --color-shop-accent-ink: #10233a;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+#app { height: 100%; min-height: 0; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: var(--type-2);
+  color: var(--color-text);
+  background: var(--color-bg);
+  line-height: 1.5;
+}

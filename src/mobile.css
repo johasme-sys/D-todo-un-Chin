@@ -1,0 +1,750 @@
+/* Mobile keyboard layout: use the actual visible iframe height and keep focused game content reachable. */
+:root { --w2g-visible-height: 100dvh; }
+@media (max-width: 560px) {
+  html, body, #app {
+    width: 100%;
+    height: var(--w2g-visible-height, 100dvh);
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .game-shell {
+    height: var(--w2g-visible-height, 100dvh);
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .game-shell > .game-screen,
+  .game-shell > .quiz-hub {
+    height: 100%;
+    min-height: 0;
+  }
+
+  .game-screen {
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    min-height: 0;
+  }
+
+  /* The keyboard takes a large share of a phone embed. Hide only helper copy and
+     the live answer feed; keep the question and input, and let the card scroll. */
+  .game-screen:has(.answer-form input:focus) {
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .game-screen:has(.answer-form input:focus) > .how-to-play,
+  .game-screen:has(.answer-form input:focus) .answer-stream {
+    display: none !important;
+  }
+
+  .game-screen:has(.answer-form input:focus) .game-layout {
+    height: 100%;
+    min-height: 0;
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .game-screen:has(.answer-form input:focus) .question-card-active {
+    grid-template-rows: auto auto minmax(96px, auto) auto auto;
+    grid-auto-rows: auto;
+    align-content: start;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scroll-padding-block: 8px;
+  }
+
+  .game-screen:has(.answer-form input:focus) .question-content {
+    min-height: 96px;
+    overflow: visible;
+  }
+
+  .game-screen:has(.answer-form input:focus) .question-content h1 {
+    max-height: none;
+    overflow: visible;
+  }
+
+  .game-screen:has(.answer-form input:focus) .solo-answer-stack,
+  .game-screen:has(.answer-form input:focus) .answer-form {
+    min-height: 38px;
+  }
+
+  .game-screen:has(.stop-field input:focus) > .how-to-play,
+  .game-screen:has(.radio-chat-form input:focus) > .how-to-play {
+    display: none !important;
+  }
+
+  .game-screen:has(.stop-field input:focus) .stop-card,
+  .game-screen:has(.radio-chat-form input:focus) .radio-card {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  /* Keep the active game and its overlays inside the actual visible viewport,
+     which shrinks when a phone keyboard opens. */
+  .game-shell,
+  .game-shell > .game-screen,
+  .game-shell > .quiz-hub {
+    width: 100%;
+    height: var(--w2g-visible-height, 100dvh);
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .game-screen:has(input:not([type="range"]):focus, textarea:focus, select:focus) {
+    grid-template-rows: auto minmax(0, 1fr);
+    min-height: 0;
+  }
+  .game-screen:has(input:not([type="range"]):focus, textarea:focus, select:focus) > .how-to-play {
+    display: none !important;
+  }
+  .game-screen:has(input:not([type="range"]):focus, textarea:focus, select:focus) .game-layout {
+    height: 100%;
+    min-height: 0;
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .game-screen:has(input:not([type="range"]):focus, textarea:focus, select:focus) :is(.question-card, .word-card, .order-card, .stop-card) {
+    min-height: 0;
+  }
+  .game-screen:has(input:focus, textarea:focus, select:focus) :is(.word-card-active, .order-card-active) {
+    align-content: start;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-padding-block: 12px;
+  }
+  .game-screen:has(input:not([type="range"]):focus, textarea:focus, select:focus) .word-card-active {
+    grid-template-rows: auto auto minmax(80px, auto) auto;
+  }
+  .game-screen:has(input:not([type="range"]):focus, textarea:focus, select:focus) .order-card-active {
+    grid-template-rows: auto minmax(90px, auto) auto;
+  }
+  .game-screen:has(input:not([type="range"]):focus, textarea:focus, select:focus) .stop-active-panel {
+    height: auto;
+    min-height: 100%;
+    overflow: visible;
+  }
+  .game-screen:has(input:not([type="range"]):focus, textarea:focus, select:focus) .stop-fields {
+    max-height: min(34vh, 190px);
+    scroll-padding-block: 12px;
+  }
+  .game-screen:has(input:not([type="range"]):focus, textarea:focus, select:focus):has(.radio-card) .radio-card {
+    height: 100%;
+    max-height: 100%;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-padding-block: 12px;
+  }
+  .game-screen:has(input:not([type="range"]):focus, textarea:focus, select:focus):has(.radio-card) .radio-main {
+    height: auto;
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(190px, auto) minmax(190px, auto);
+  }
+
+  /* A focused field should be brought into the scroll surface without iOS
+     zooming the entire embed for the small font sizes used by compact panels. */
+  .game-shell :is(input:not([type="range"]), textarea, select):focus {
+    scroll-margin-block: 12px;
+    font-size: 16px;
+  }
+
+  .game-shell [class*="-backdrop"] {
+    position: fixed;
+    inset: 0 0 auto;
+    width: 100%;
+    height: var(--w2g-visible-height, 100dvh);
+    max-height: var(--w2g-visible-height, 100dvh);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .game-shell :is(.entry-name-dialog, .admin-access-dialog, .profile-dialog,
+    .store-dialog, .admin-points-dialog, .shop-donor-claim-dialog,
+    .shop-gift-preview-dialog, .global-score-dialog, .lobby-chat-window) {
+    max-height: calc(var(--w2g-visible-height, 100dvh) - 16px);
+    min-height: 0;
+    overscroll-behavior: contain;
+  }
+  .game-shell :is(.profile-dialog, .store-dialog, .admin-access-dialog,
+    .shop-donor-claim-dialog, .global-score-dialog, .lobby-chat-window) {
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-padding-block: 12px;
+  }
+  .quiz-hub > .lobby-chat-window {
+    height: min(62vh, calc(var(--w2g-visible-height, 100dvh) - 24px));
+    max-height: calc(var(--w2g-visible-height, 100dvh) - 16px);
+  }
+  .quiz-hub:has(input:not([type="range"]):focus, textarea:focus, select:focus) {
+    min-height: 0;
+    scroll-padding-block: 12px;
+  }
+  .quiz-hub :is(input:not([type="range"]), textarea, select):focus {
+    scroll-margin-block: 12px;
+  }
+
+  /* Give Radio's request queue a dedicated, larger touch-friendly area on phones. */
+  .game-screen:has(.radio-card) .radio-main:not(.radio-main-chat-only) {
+    height: 560px;
+    min-height: 560px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(310px, 1.25fr) minmax(230px, .85fr);
+  }
+  .game-screen:has(.radio-card) .radio-songs-panel .radio-track-action-buttons,
+  .game-screen:has(.radio-card) .radio-dj-library .radio-track-action-buttons {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 5px;
+  }
+  .game-screen:has(.radio-card) .radio-track-action-buttons > button {
+    min-height: 36px;
+    padding: 6px 9px;
+    font-size: 10px;
+  }
+  .game-screen:has(.radio-card) .radio-song-row {
+    gap: 4px;
+    padding: 7px;
+  }
+  .game-screen:has(.radio-card) .radio-song-row strong { font-size: 12px; }
+  .game-screen:has(.radio-card) .radio-song-row span { font-size: 11px; }
+  .game-screen:has(.radio-card) .radio-song-row small { font-size: 10px; }
+  .game-screen:has(.radio-card) .radio-song-actions { gap: 6px; padding: 4px 6px 7px; }
+
+  .game-screen:has(.radio-card) .radio-songs-panel.is-songs-collapsed .radio-main,
+  .game-screen:has(.radio-songs-panel.is-songs-collapsed):has(.radio-card) .radio-main:not(.radio-main-chat-only) {
+    height: auto;
+    min-height: 0;
+    grid-template-rows: auto minmax(230px, 1fr);
+  }
+  .game-screen:has(.radio-chat-panel.is-chat-collapsed):has(.radio-card) .radio-main:not(.radio-main-chat-only) {
+    height: auto;
+    min-height: 0;
+    grid-template-rows: minmax(310px, 1fr) auto;
+  }
+  .game-screen:has(.radio-songs-panel.is-songs-collapsed):has(.radio-chat-panel.is-chat-collapsed):has(.radio-card) .radio-main:not(.radio-main-chat-only) {
+    height: auto;
+    min-height: 0;
+    grid-template-rows: auto auto;
+  }
+}
+
+/* Let Radio's header and controls wrap in portrait embeds; the card itself is
+   the scroll surface, so a narrow phone never needs to rotate to reach them. */
+@media (max-width: 560px) {
+  .game-screen:has(.radio-card) .radio-card {
+    height: 100%;
+    max-height: 100%;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    align-content: start;
+  }
+
+  .game-screen:has(.radio-card) .radio-heading {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .game-screen:has(.radio-card) .radio-heading-copy {
+    min-width: 0;
+    flex: 1 1 100%;
+  }
+  .game-screen:has(.radio-card) .radio-title-row {
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 5px;
+  }
+  .game-screen:has(.radio-card) .radio-title-row > strong {
+    min-width: 0;
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: center;
+    overflow-wrap: anywhere;
+  }
+  .game-screen:has(.radio-card) .radio-title-row:not(.radio-title-row-user-preview):has(.radio-preview-button) > strong {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .game-screen:has(.radio-card) .radio-title-row-user-preview {
+    grid-template-columns: minmax(54px, .9fr) minmax(0, 1.35fr) minmax(58px, .9fr);
+    grid-template-rows: auto auto auto;
+    align-items: center;
+    gap: 4px;
+  }
+  .game-screen:has(.radio-card) .radio-title-row-user-preview > strong {
+    grid-column: 2;
+    grid-row: 1;
+    max-width: 100%;
+    font-size: clamp(11px, 3.2vw, 15px);
+    line-height: 1.05;
+    overflow-wrap: anywhere;
+  }
+  .game-screen:has(.radio-card) .radio-title-row-user-preview > .radio-preview-button {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+    max-width: 100%;
+    min-height: 28px;
+    padding: 3px 5px;
+    font-size: 7px;
+  }
+  .game-screen:has(.radio-card) .radio-title-row-user-preview > .radio-preview-room-widget {
+    position: relative;
+    top: auto;
+    left: auto;
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+  }
+  .game-screen:has(.radio-card) .radio-title-row-user-preview .radio-room-button {
+    min-height: 28px;
+    gap: 3px;
+    padding: 0 4px;
+    font-size: 7px;
+  }
+  .game-screen:has(.radio-card) .radio-title-row-user-preview > .radio-live-badge {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: center;
+  }
+  .game-screen:has(.radio-card) .radio-title-row-user-preview > .radio-live-voice-tag {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    justify-self: center;
+  }
+  .game-screen:has(.radio-card) .radio-title-row > .radio-preview-button {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+  }
+  .game-screen:has(.radio-card) .radio-title-row > .radio-dj-audio-actions {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+  .game-screen:has(.radio-card) .radio-title-row > .radio-live-badge {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: center;
+  }
+  .game-screen:has(.radio-card) .radio-title-row > .radio-live-voice-tag {
+    grid-column: 2;
+    grid-row: 3;
+    justify-self: center;
+  }
+  .game-screen:has(.radio-card) .radio-dj-audio-actions {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    flex: 1 1 100%;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .game-screen:has(.radio-card) .radio-dj-audio-actions > :not(.radio-live-toggle) {
+    width: auto;
+    min-width: 0;
+    max-width: 100%;
+    flex: 0 1 auto;
+  }
+  .game-screen:has(.radio-card) .radio-dj-audio-actions > .radio-dj-mic-button {
+    width: auto;
+    min-width: 0;
+    max-width: min(140px, 100%);
+    min-height: 30px;
+    flex: 0 1 auto;
+    padding: 0 7px;
+    font-size: 8px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .game-screen:has(.radio-card) .radio-dj-audio-actions .radio-room-effects-widget {
+    width: fit-content;
+    min-width: 30px;
+    justify-self: center;
+  }
+  .game-screen:has(.radio-card) .radio-heading-actions {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    flex: 1 1 100%;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .game-screen:has(.radio-card) .radio-heading-actions > :not(.radio-room-widget):not(.radio-preview-button) {
+    width: auto;
+    min-width: 0;
+    max-width: 100%;
+    flex: 0 1 auto;
+  }
+  .game-screen:has(.radio-card) .radio-heading-actions > .radio-room-widget {
+    width: fit-content;
+    max-width: 100%;
+  }
+  .game-screen:has(.radio-card) .radio-heading-actions > :is(
+    .radio-voice-button, .radio-room-button, .radio-on-air-button,
+    .radio-listen-button, .radio-user-mic-button, .radio-autodj-toggle,
+    .radio-id-button, .radio-register-toggle,
+    .radio-dj-mic-button, .radio-live-toggle, .radio-assign-dj-button
+  ) {
+    width: auto;
+    min-width: 0;
+    max-width: 100%;
+    min-height: 30px;
+    flex: 0 1 auto;
+    padding: 0 7px;
+    font-size: 8px;
+    line-height: 1.1;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .game-screen:has(.radio-card) .radio-dj-audio-actions > .radio-live-toggle {
+    width: auto;
+    min-width: 0;
+    max-width: 100%;
+    justify-self: center;
+    white-space: nowrap;
+  }
+  .game-screen:has(.radio-card) .radio-heading-actions > :is(
+    .radio-color-widget, .radio-mic-widget, .radio-room-widget,
+    .radio-user-mic-widget, .radio-effects-volume-widget,
+    .radio-music-volume-widget, .radio-registration-widget,
+    .radio-dj-assign-widget
+  ) > button {
+    width: auto;
+    min-width: 0;
+    max-width: 100%;
+    min-height: 30px;
+    padding: 0 7px;
+    font-size: 8px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  /* Override the older 440/560px room heights. Give each panel a compact,
+     usable minimum and let the containing Radio card scroll as needed. */
+  .game-screen:has(.radio-card) .radio-main:not(.radio-main-chat-only),
+  .game-screen:has(.radio-songs-panel.is-songs-collapsed):has(.radio-card) .radio-main:not(.radio-main-chat-only),
+  .game-screen:has(.radio-chat-panel.is-chat-collapsed):has(.radio-card) .radio-main:not(.radio-main-chat-only),
+  .game-screen:has(.radio-songs-panel.is-songs-collapsed):has(.radio-chat-panel.is-chat-collapsed):has(.radio-card) .radio-main:not(.radio-main-chat-only) {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-content: start;
+  }
+  .game-screen:has(.radio-card) .radio-panel {
+    min-width: 0;
+    min-height: 210px;
+    grid-template-rows: auto minmax(120px, 1fr) auto;
+  }
+  .game-screen:has(.radio-card) .radio-songs-panel.is-songs-collapsed,
+  .game-screen:has(.radio-card) .radio-chat-panel.is-chat-collapsed {
+    min-height: 0;
+  }
+  .game-screen:has(.radio-card) .radio-main.radio-main-chat-only {
+    width: 100%;
+    height: auto;
+    min-height: 210px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(210px, auto);
+  }
+
+  /* Compact Radio controls without preventing the header from wrapping. */
+  .game-screen:has(.radio-card) .radio-heading,
+  .game-screen:has(.radio-card) .radio-heading-actions,
+  .game-screen:has(.radio-card) .radio-dj-audio-actions {
+    gap: 5px;
+  }
+  .game-screen:has(.radio-card) .radio-heading-actions > :is(
+    .radio-voice-button, .radio-room-button, .radio-on-air-button,
+    .radio-listen-button, .radio-user-mic-button, .radio-autodj-toggle,
+    .radio-id-button, .radio-register-toggle,
+    .radio-dj-mic-button, .radio-live-toggle, .radio-assign-dj-button
+  ) {
+    width: auto;
+    min-width: 0;
+    max-width: 100%;
+    min-height: 30px;
+    flex: 0 1 auto;
+    padding: 0 7px;
+    font-size: 8px;
+    line-height: 1.1;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .game-screen:has(.radio-card) .radio-live-control-row .radio-live-toggle,
+  .game-screen:has(.radio-card) .radio-dj-audio-actions .radio-dj-mic-button {
+    width: auto;
+    min-width: 0;
+    max-width: min(140px, 100%);
+    min-height: 30px;
+    flex: 0 1 auto;
+    padding: 0 7px;
+    font-size: 8px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .game-screen:has(.radio-card) .radio-room-effects-toggle {
+    width: 30px;
+    min-width: 30px;
+    height: 30px;
+    min-height: 30px;
+    padding: 0;
+    font-size: 16px;
+  }
+  .game-screen:has(.radio-card) .radio-panel {
+    gap: 3px;
+    padding: 4px;
+  }
+  .game-screen:has(.radio-card) .radio-panel-heading {
+    gap: 3px;
+    padding-right: 1px;
+    padding-left: 1px;
+  }
+  .game-screen:has(.radio-card) .radio-song-row,
+  .game-screen:has(.radio-card) .radio-chat-message {
+    padding: 4px 5px;
+  }
+  .game-screen:has(.radio-card) .radio-song-item { gap: 3px; }
+  .game-screen:has(.radio-card) .radio-song-actions { gap: 3px; padding: 2px 3px 4px; }
+  .game-screen:has(.radio-card) .radio-track-action-buttons {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3px;
+    padding: 1px 2px 3px;
+  }
+  .game-screen:has(.radio-card) .radio-track-action-buttons > button {
+    min-height: 29px;
+    padding: 3px;
+    font-size: 9px;
+    line-height: 1.15;
+  }
+  .game-screen:has(.radio-card) .radio-chat-form,
+  .game-screen:has(.radio-card) .radio-song-form { gap: 3px; }
+  .game-screen:has(.radio-card) .radio-chat-form input,
+  .game-screen:has(.radio-card) .radio-song-form input {
+    height: 29px;
+    padding: 0 6px;
+    font-size: 10px;
+  }
+  .game-screen:has(.radio-card) .radio-chat-form button,
+  .game-screen:has(.radio-card) .radio-song-form button {
+    min-height: 29px;
+    padding: 0 6px;
+    font-size: 9px;
+  }
+  .game-screen:has(.radio-card) .radio-song-row { padding: 4px 34px 4px 5px; }
+  .game-screen:has(.radio-card) .radio-song-header-cancel { top: 4px; right: 4px; width: 23px; height: 23px; min-height: 23px; }
+  .game-screen:has(.radio-card) .radio-songs-panel .radio-track-action-buttons { grid-template-columns: minmax(0, 1fr); }
+  .game-screen:has(.radio-card) .radio-dj-library .radio-private-playlist-track {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 4px;
+    row-gap: 0;
+  }
+  .game-screen:has(.radio-card) .radio-dj-library .radio-private-playlist-track > span { grid-column: 1; grid-row: 1; min-width: 0; }
+  .game-screen:has(.radio-card) .radio-dj-library .radio-private-playlist-track .radio-track-action-buttons {
+    display: flex;
+    width: auto;
+    min-width: 0;
+    grid-column: 2;
+    grid-row: 1;
+    align-items: center;
+    gap: 4px;
+    padding: 0;
+  }
+  .game-screen:has(.radio-card) .radio-dj-library .radio-private-playlist-track .radio-track-action-buttons > button {
+    width: 23px;
+    min-width: 23px;
+    max-width: 23px;
+    height: 23px;
+    min-height: 23px;
+    flex: 0 0 23px;
+    padding: 0 !important;
+    font-size: 12px !important;
+  }
+  .game-screen:has(.radio-card) .radio-songs-panel .radio-track-action-buttons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .game-screen:has(.radio-card) .radio-songs-panel .radio-track-action-buttons.radio-user-request-actions { grid-template-columns: minmax(0, 1fr); }
+  .game-screen:has(.radio-card) .radio-autodj-now-playing-marquee { height: 23px; font-size: 8px; }
+  .game-screen:has(.radio-card) .radio-songs-panel .radio-track-action-buttons { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .game-screen:has(.radio-card) .radio-songs-panel .radio-track-action-buttons.radio-user-request-actions { grid-template-columns: minmax(0, 1fr); }
+  .game-screen:has(.radio-card) .radio-dj-library .radio-private-playlist-track .radio-track-action-buttons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .game-screen:has(.radio-card) .radio-icon-action { min-height: 25px; padding: 0 3px; font-size: 14px; }
+}
+
+/* Keep Radio usable on touch screens: the outer card scrolls smoothly while
+   each long list remains an independently scrollable, momentum-enabled panel. */
+@media (max-width: 560px) {
+  .game-screen:has(.radio-card) .radio-card {
+    touch-action: pan-y;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+  }
+  .game-screen:has(.radio-card) .radio-card-user-view > .radio-quiz-panel { order: 3; }
+  .game-screen:has(.radio-card) .radio-card-user-view > .radio-quiz-prize-preview { order: 4; }
+  .game-screen:has(.radio-card) .radio-card-user-view > .radio-main { order: 5; }
+  .game-screen:has(.radio-card) .radio-main:not(.radio-main-chat-only) {
+    height: auto;
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(340px, auto) minmax(250px, auto);
+    align-content: start;
+  }
+  .game-screen:has(.radio-songs-panel.is-songs-collapsed):has(.radio-card) .radio-main:not(.radio-main-chat-only) {
+    grid-template-rows: max-content minmax(250px, auto);
+    align-content: start;
+  }
+  .game-screen:has(.radio-chat-panel.is-chat-collapsed):has(.radio-card) .radio-main:not(.radio-main-chat-only) {
+    grid-template-rows: minmax(250px, auto) max-content;
+    align-content: start;
+  }
+  .game-screen:has(.radio-songs-panel.is-songs-collapsed):has(.radio-chat-panel.is-chat-collapsed):has(.radio-card) .radio-main:not(.radio-main-chat-only) {
+    height: max-content;
+    min-height: 0;
+    grid-template-rows: max-content max-content;
+    align-content: start;
+  }
+  .game-screen:has(.radio-card) .radio-panel:not(.is-songs-collapsed):not(.is-chat-collapsed) {
+    min-height: 250px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .game-screen:has(.radio-card) .radio-songs-panel.is-songs-collapsed,
+  .game-screen:has(.radio-card) .radio-chat-panel.is-chat-collapsed {
+    height: max-content;
+    max-height: max-content;
+    min-height: 0;
+    align-self: start;
+    grid-template-rows: auto;
+    align-content: start;
+    overflow: hidden;
+  }
+  .game-screen:has(.radio-card) .radio-song-list,
+  .game-screen:has(.radio-card) .radio-chat-list,
+  .game-screen:has(.radio-card) .radio-private-playlist-list {
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+  }
+  .game-screen:has(.radio-card) .radio-private-playlist-controls {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 3px;
+  }
+  .game-screen:has(.radio-card) .radio-private-playlist-controls .radio-private-playlist-single,
+  .game-screen:has(.radio-card) .radio-private-playlist-controls .radio-private-playlist-add,
+  .game-screen:has(.radio-card) .radio-private-playlist-controls .radio-autodj-toggle,
+  .game-screen:has(.radio-card) .radio-private-playlist-controls .radio-announcement-add {
+    grid-column: auto;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    min-height: 28px;
+    padding: 0 3px;
+    white-space: nowrap;
+  }
+  .game-screen:has(.radio-card) .radio-private-playlist-controls .radio-autodj-toggle { font-size: 7px; letter-spacing: 0; }
+  .game-screen:has(.radio-card) .radio-card .radio-track-action-buttons,
+  .game-screen:has(.radio-card) .radio-card .radio-private-playlist-track .radio-track-action-buttons { gap: 6px; }
+  .game-screen:has(.radio-card) .radio-card .radio-track-action-buttons > button,
+  .game-screen:has(.radio-card) .radio-card .radio-icon-action,
+  .game-screen:has(.radio-card) .radio-card .radio-private-playlist-track .radio-track-action-buttons > button {
+    width: 23px;
+    min-width: 23px;
+    max-width: 23px;
+    height: 23px;
+    min-height: 23px;
+    flex: 0 0 23px;
+  }
+  .game-screen:has(.radio-card) .radio-card .radio-autodj-now-playing-copy > span { font-size: 10px; }
+  .game-screen:has(.radio-card) .radio-card .radio-autodj-now-playing-copy > strong { font-size: clamp(24px, 7.5vw, 34px); }
+}
+
+/* Preserve the now-playing banner order on narrow embeds, including admin preview. */
+@media (max-width: 560px) {
+  .game-screen:has(.radio-card) .radio-card > .radio-autodj-now-playing { order: 2; grid-column: 1; }
+  .game-screen:has(.radio-card) .radio-card:not(.radio-card-user-view) > .radio-main { order: 3; grid-column: 1; }
+  .game-screen:has(.radio-card) .radio-card:not(.radio-card-user-view) > .radio-quiz-panel { order: 4; grid-column: 1; }
+  .game-screen:has(.radio-card) .radio-card:not(.radio-card-user-view) > .radio-quiz-prize-preview { order: 5; grid-column: 1; }
+  .game-screen:has(.radio-card) .radio-card-user-view > .radio-quiz-panel { order: 3; grid-column: 1; }
+  .game-screen:has(.radio-card) .radio-card-user-view > .radio-quiz-prize-preview { order: 4; grid-column: 1; }
+  .game-screen:has(.radio-card) .radio-card-user-view > .radio-main { order: 5; grid-column: 1; }
+  .game-screen:has(.radio-card) .radio-card > .radio-dj-accessories-panel { order: 6; grid-column: 1; }
+  .game-screen:has(.radio-card) .radio-card > .radio-notice { order: 7; grid-column: 1; }
+
+  /* Keep the three compact actions in one row beside each song on phones. */
+  .game-screen:has(.radio-card) .radio-card .radio-song-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 4px;
+    row-gap: 0;
+  }
+  .game-screen:has(.radio-card) .radio-card .radio-song-row { grid-column: 1; grid-row: 1; min-width: 0; }
+  .game-screen:has(.radio-card) .radio-card .radio-song-actions {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    margin: 0;
+    padding: 0;
+  }
+  .game-screen:has(.radio-card) .radio-card .radio-track-action-buttons {
+    display: flex;
+    width: auto;
+    min-width: 0;
+    grid-template-columns: none;
+    align-items: center;
+    gap: 4px;
+    padding: 0;
+  }
+  .game-screen:has(.radio-card) .radio-card .radio-track-action-buttons > button,
+  .game-screen:has(.radio-card) .radio-card .radio-icon-action {
+    width: 23px;
+    min-width: 23px;
+    max-width: 23px;
+    height: 23px;
+    min-height: 23px;
+    flex: 0 0 23px;
+    padding: 0 !important;
+    font-size: 12px !important;
+  }
+  .game-screen:has(.radio-card) .radio-card .radio-autodj-now-playing-marquee {
+    font-size: 9px;
+    letter-spacing: .05em;
+  }
+  .game-screen:has(.radio-card) .radio-card .radio-autodj-now-playing-copy { gap: 3px; }
+  .game-screen:has(.radio-card) .radio-card .radio-autodj-now-playing-copy > span {
+    font-size: clamp(10px, 3vw, 11px);
+    letter-spacing: .07em;
+  }
+  .game-screen:has(.radio-card) .radio-card .radio-autodj-now-playing-copy > strong {
+    font-size: clamp(18px, 5.5vw, 24px);
+    line-height: 1.12;
+  }
+  .game-screen:has(.radio-card) .radio-card .radio-autodj-now-playing-copy > small {
+    font-size: clamp(12px, 3.5vw, 14px);
+    line-height: 1.2;
+  }
+
+  /* Prevent the old cancel-button inset from collapsing DJ request titles. */
+  .game-screen:has(.radio-card) .radio-card:not(.radio-card-user-view) .radio-song-item {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 6px;
+  }
+  .game-screen:has(.radio-card) .radio-card:not(.radio-card-user-view) .radio-song-row {
+    min-width: 0;
+    padding: 3px 0 !important;
+  }
+  .game-screen:has(.radio-card) .radio-card:not(.radio-card-user-view) .radio-song-title-line,
+  .game-screen:has(.radio-card) .radio-card:not(.radio-card-user-view) .radio-song-title-line > strong,
+  .game-screen:has(.radio-card) .radio-card:not(.radio-card-user-view) .radio-song-row > span,
+  .game-screen:has(.radio-card) .radio-card:not(.radio-card-user-view) .radio-song-row > small {
+    min-width: 0;
+  }
+  .game-screen:has(.radio-card) .radio-card:not(.radio-card-user-view) .radio-track-action-buttons { gap: 7px; }
+}
